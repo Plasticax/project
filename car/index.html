@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Simulator & Racer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+    <div id="credit-badge">Made by Plastic</div>
+    <div id="action-alert">DRIFTING</div>
+
+    <div id="weather-hud">
+        <button class="weather-btn active" id="fx-night">NIGHT</button>
+        <button class="weather-btn" id="fx-day">DAY</button>
+        <button class="weather-btn" id="fx-rain">RAIN</button>
+    </div>
+
+    <div id="speedo-hud">
+        <div class="speedo-text"><span id="speed-digital">00</span> <small>KM/H</small></div>
+        <div class="speedo-track">
+            <div id="speedo-bar"></div>
+        </div>
+    </div>
+
+    <div id="ui-container">
+        <h1>NEON DRIVE</h1>
+        <p id="instructions">Drag to rotate | Scroll to zoom</p>
+    </div>
+
+    <div id="customizer-menu">
+        <div class="tab-headers">
+            <button class="tab-btn active" id="tab-cars">CARS</button>
+            <button class="tab-btn" id="tab-garage">GARAGE</button>
+            <button class="tab-btn" id="tab-maps">MAPS</button>
+        </div>
+        
+        <hr style="margin: 12px 0;">
+
+        <div id="pane-cars" class="tab-pane active">
+            <h3>Select Model</h3>
+            <div class="model-options">
+                <button class="menu-btn active" id="car-select-0">Neo-Sport (911)</button>
+                <button class="menu-btn" id="car-select-1">C-Spec (Skyline)</button>
+                <button class="menu-btn" id="car-select-2">Retro Hauler</button>
+                <button class="menu-btn" id="car-select-3">Apex Strike Jet</button>
+            </div>
+        </div>
+
+        <div id="pane-garage" class="tab-pane">
+            <h3>Chassis Finish</h3>
+            <div class="picker-row">
+                <input type="color" id="rgb-chassis" value="#111111">
+                <span>Paint Color</span>
+            </div>
+
+            <h3 style="margin-top:12px;">Vinyl Livery</h3>
+            <div class="livery-options">
+                <button class="menu-btn active" id="liv-none">Factory Clean</button>
+                <button class="menu-btn" id="liv-skyline">Brians R34 Stripes</button>
+                <button class="menu-btn" id="liv-supra">Supra Gladiator</button>
+            </div>
+
+            <h3 style="margin-top:12px;">Wheel Rims</h3>
+            <div class="rim-options">
+                <button class="menu-btn active" id="rim-sport">Sport Matte</button>
+                <button class="menu-btn" id="rim-chrome">Chrome Spoke</button>
+            </div>
+
+            <h3 style="margin-top:12px;">Optics Neon Tuning</h3>
+            <div class="picker-row">
+                <input type="color" id="rgb-headlights" value="#ffffff">
+                <span>Headlight Bulbs</span>
+            </div>
+            <div class="picker-row" style="margin-top:6px;">
+                <input type="color" id="rgb-taillights" value="#ff0000">
+                <span>Taillight Glo</span>
+            </div>
+        </div>
+
+        <div id="pane-maps" class="tab-pane">
+            <h3>Select Environment</h3>
+            <div class="map-options">
+                <button class="menu-btn active" id="map-city">Cyber Neon City</button>
+                <button class="menu-btn" id="map-forest">Redwood Forest</button>
+                <button class="menu-btn" id="map-desert">Dune Desert</button>
+            </div>
+        </div>
+
+        <hr>
+        <button id="play-btn">PLAY TEST</button>
+    </div>
+
+    <button id="return-btn">RETURN TO BAY</button>
+
+    <div id="canvas-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
